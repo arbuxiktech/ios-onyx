@@ -1,0 +1,81 @@
+/dts-v1/;
+
+// sm8735 (tuna / Snapdragon 8s Gen 4) for POCO F7 (onyx).
+// Verified against onyx-merged.dts (HyperOS vendor_boot + dtbo).
+/ {
+	name = "sm8735";
+	description = "Snapdragon 8s Gen 4 (SM8735 / tuna)";
+
+	clocks {
+		gcc = <0x00100000>;
+		gcc-disp-ahb-cbcr = <0x27004>;
+		dispcc = <0x0af00000>;
+		dispcc-mdss-gdscr = <0x9000>;
+		dispcc-mdss-ahb-cbcr = <0x80b0>;
+	};
+
+	display {
+		dsi0 = <0x0ae94000>;
+		intf1 = <0x0ae36000>;
+	};
+
+	pins {
+		tlmm = <0x0f100000>;            // pinctrl@f000000 + 0x100000 (qcom,tuna-tlmm)
+	};
+
+	spmi {
+		core = <0x0c400000>;
+		cnfg = <0x0c42d000>;
+		observer = <0x0c440000>;
+		ee = <0>;
+		channels = <0x0c500000>;
+	};
+
+	smmu {
+		apps = <0x15000000>;
+		audio-stream = <0x1001 0x80>;
+		wifi-stream = <0x1400 0x1>;
+		camera-stream = <0x1c00 0x0>;
+	};
+
+	ipc {
+		aoss = <0x0c300000>;
+		ipcc = <0x00406000>;
+		smem = <0x81d00000>;
+		smem-size = <0x200000>;
+		smem-lock = <0x01f43000>;
+	};
+
+	thermal {
+		tsens = <0x0c228000 0x0c229000 0x0c22a000 0x0c22b000>;
+	};
+
+	cpufreq {
+		epss = <0x17d91000>;
+		epss-domain-size = <0x1000>;
+		domains = <0x17d91000 0x17d94000 0x17d92000 0x17d93000>;
+		domain-cores = <2 3 2 1>;
+	};
+
+	rpmh {
+		cmd-db = <0x81c60000>;          // reserved-memory qcom,cmd-db
+		cmd-db-size = <0x20000>;
+		rsc = <0x17a20000>;             // apps_rsc drv-2 (rsc@17a00000)
+		tcs-offset = <0xd00>;
+	};
+
+	platform {
+		io-base = <0x00400000>;
+		io-size = <0x3fc00000>;
+		psci = "smc";
+		gic-dist = <0x17100000>;
+		gic-redist = <0x17180000>;
+		gic-redist-size = <0x200000>;
+		gic-redist-stride = <0x40000>;
+		ufs = <0x01d84000>;
+		mpidr = <0x000 0x100 0x200 0x300 0x400 0x500 0x600 0x700>;
+		cores = <8>;
+		core-shift = <8>;
+		small-cores = <0x7f>;
+	};
+};

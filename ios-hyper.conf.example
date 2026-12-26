@@ -1,0 +1,12 @@
+# Copy this file to ios-hyper.conf (which is git-ignored) and fill in your local paths.
+IPSW=/path/to/iPhone12,1_27.0_24A437_Restore.ipsw
+PHONE_PULL=/path/to/onyx-phone-pull
+THEOS=/path/to/theos
+# Optional overrides:
+# IPSW16=/path/to/iPhone10,3,iPhone10,6_16.5_20F66_Restore.ipsw
+# WORK=$PWD/build/ios-hyper
+# ROOT_LANG=pl
+# STORE_COUNTRY=143478-1,29
+# LANGUAGES="en pl"
+# LLVM=/usr/bin
+# PATH=$HOME/.local/bin:$HOME/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin

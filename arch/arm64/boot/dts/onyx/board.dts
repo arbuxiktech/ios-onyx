@@ -1,0 +1,107 @@
+/dts-v1/;
+
+// POCO F7 (onyx, SM8735 / Snapdragon 8s Gen 4).
+// Verified against onyx-merged.dts (HyperOS vendor_boot + dtbo).
+/ {
+	name = "onyx";
+	description = "POCO F7";
+	soc = "sm8735";
+
+	features = "buttons-pmic", "torch-pm8350c", "cpufreq-epss", "ddr-rpmh", "gpu-gen8", "wifi-wcn6750", "bluetooth-wcn-uart", "modem-sm8850", "camera-sm8850";
+
+	// Panel: qcom,mdss_dsi_o10u_36_02_0b_dsc_vid (1280x2772 @ 120 Hz AMOLED, video mode)
+	backlight {
+		type = "dcs";
+		panel-mode = "video";
+		min = <15>;
+		max = <0x3fff>;
+		restore = <1228>;
+		bytes = <2>;
+		byte-order = "msb-first";
+	};
+
+	buttons {
+		pon = <0x013>;
+		pon-name = "the PMK8550's power-on block";
+		volume-up = <0x18d>;
+		volume-up-name = "GPIO6 of the PMXR2230";
+	};
+
+	torch {
+		flash = <0x1ee>;                // PMXR2230 flash LED (SPMI slave 1, 0xee00)
+		alarm = <0x10a>;                // PMXR2230 temp alarm
+		channels = <0x9>;               // led:switch_0 lights channels 0 and 3 (qcom,led-mask)
+		milliamps = <150>;              // xiaomi,currents-with-time: 150 mA for as long as wanted (300 for 5 s only)
+		step-ua = <5000>;               // qcom,ires-ua
+	};
+
+	rtc {
+		peripheral = <0x061>;
+		name = "the PMK8550's RTC";
+	};
+
+	thermal {
+		floor-mhz = <1500 1200 1200 1200>;
+	};
+
+	// The vibration motor's chip on this bus is a SIH6887 (0x6b) or an Awinic (0x5a): drivers/board/haptic.c asks both.
+	// These are for the second (dt: aw8697_haptic@5A); no f0 calibration of this motor is known: 0, the chip's own.
+	haptic {
+		sda = <12>;
+		scl = <13>;
+		reset = <38>;
+		interrupt = <135>;
+		f0-calibration = <0>;
+	};
+
+	mic {
+		codec-reset = <150>;
+	};
+
+	wifi {
+		radio-model = <0>;
+		dsp-memory = <0x97000000>;
+		dsp-memory-size = <0x01900000>;
+		pins = <35 80 32>;
+		board-data = "bd_o10ugl.elf";
+		regdb = "regdb.bin";
+	};
+
+	bluetooth {
+		serial-engine = <0x00898000>;
+		wrapper = <0x008c0000>;
+		clocks = <0x23158 0x2315c 0x1e76c>;
+		clock-source = <0x1e77c>;
+		vote-register = <0x52010>;
+		votes = <3 0 2 1 10>;
+		uart-pins = <40 41 42 43>;
+		uart-function = <1>;
+		enable-ppid = <0x68b>;
+		sw-ctrl = <80>;
+		uart-pulls = <1 0 3 3>;
+		uart-egpio;
+		supplies = "ldog3", "smpb3", "ldok6", "smpb1", "smpb2", "smpg1";
+		supply-mv = <1800 980 900 1900 1350 2200>;
+		rf-clock = "rfclka1";
+		firmware = "fw";
+		rampatch = "ornbtfw10.tlv";
+		nvm = "ornnv10.bin";
+	};
+
+	loader {
+		fb-base = <0xFC800000>;         // POCO F7 splash_region (1280x2772)
+		no-watchdog;
+	};
+
+	uefi {
+		fd-base = <0xA7100000>;
+		fd-size = <0x300000>;
+		header-version = <4>;
+	};
+
+	boot {
+		fastboot-product = "onyx";
+		cpus = <8>;
+		bootargs = "launchd_unsecure_cache=1";
+	};
+};
